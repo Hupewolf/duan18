@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    margin: 0 auto;
+    max-width: 1200px;
+    width: 95%;
+}
+
+header {
+    background-color: #F2F4F9;
+    padding: 32px 0;
+}
+
+.inner-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .btn-box {
+        display: flex;
+        width: 137px;
+        position: relative;
+        .btn {
+            font-family: Open Sans;
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            text-transform: capitalize;
+            color: #BDBDBD;
+        }
+        .active {
+            width: 16px;
+            height: 0;
+            border: 2px solid #BDBDBD;
+            position: absolute;
+            left: 137px;
+            top: 8px;
+        }
+    }
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    .dropdown {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: default;
+        position: relative;
+    }
+    .arrow {
+        background-image: url(img/chevron-downgr.svg);
+        width: 24px;
+        height: 24px;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    .dropdown:hover .arrow {
+        background-image: url(img/chevron-downye.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    .link {
+        font-family: 'Open Sans';
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 121%;
+        letter-spacing: 0%;
+        text-transform: uppercase;
+        color: #BDBDBD;
+        text-decoration-line: none;
+        position: relative;
+        cursor: default;
+    }
+    .link::after {
+        background: #FF9D29;
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;     /* khoảng cách underline */
+        width: 0%;
+        height: 2px;
+        transition: 0.3s ease;
+    }
+    .dropdown:hover .link{
+        color: #FF9D29;
+    }
+    .dropdown:hover .link::after{
+        width: 70%;
+    }
+    a {
+        font-family: 'Open Sans';
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 121%;
+        letter-spacing: 0%;
+        text-transform: uppercase;
+        color: #BDBDBD;
+        text-decoration-line: none;
+        position: relative;
+    }
+    a::after {
+        background: #FF9D29;
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;     /* khoảng cách underline */
+        width: 0%;
+        height: 2px;
+        transition: 0.3s ease;
+    }
+    a:hover {
+        color: #FF9D29;
+    }
+    a:hover::after {
+        width: 28%;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 50px;
+        left: -20px;
+        background: #ffffff;
+        width: 180px;
+        padding: 32px 0;
+        height: auto;
+        box-shadow: -4px -4px 24px 0px #D6D6D64D,  4px 4px 24px 0px #D6D6D64D;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        transition: all 5s ease;
+    }
+    .dropdown:hover .dropdown-menu {
+        display: flex;
+    }
+    .dropdown:active .dropdown-menu {
+        display: flex;
+    }
+    .nav {
+        font-family: 'Open Sans';
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 121%;
+        letter-spacing: 0%;
+        text-transform: uppercase;
+        color: #BDBDBD;
+        text-decoration-line: none;
+        position: relative;
+        cursor: default;
+    }
+    .nav::after {
+        background: #FF9D29;
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;     /* khoảng cách underline */
+        width: 0%;
+        height: 2px;
+        transition: 0.3s ease;
+    }
+    .nav:hover {
+        color: #FF9D29;
+    }
+    .nav:hover::after{
+        width: 70%;
+    }
+}
+
+.sec1 {
+    background-color: #F2F4F9;
+    width: 100%;
+}
+
+.inner-sec1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+.line {
+    width: 200px;          /* chiều dài ban đầu */
+    height: 0;             /* không cần chiều cao */
+    border-bottom: 2px dashed red;
+    position: relative;
+
+    resize: horizontal;    /* Kéo ngang */
+    overflow: hidden;      /* Bắt buộc để resize hoạt động */
+}
+
+/* chấm đỏ cuối dòng */
+.line::after {
+    content: "";
+    position: absolute;
+    right: -6px;           /* đẩy ra ngoài 1 chút */
+    top: -3px;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+}
